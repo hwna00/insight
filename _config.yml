@@ -1,0 +1,10 @@
+title: "Insight"
+description: "업무를 진행하면서 얻은 인사이트를 정리했습니다."
+url: "https://hwna00.github.io"
+baseurl: "/insight"
+lang: ko
+theme: minima
+permalink: /:title/
+
+exclude:
+  - README.md
