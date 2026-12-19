@@ -5,9 +5,6 @@ date: 2026-03-19 17:39:23 +0900
 tags: [AI]
 ---
 
-안녕하세요 5.6 TFT 하철환 선임입니다.  
-5.6 프레임워크 팀에서 개발하면서, Agentic Workflow를 구축해본 경험을 공유하고 싶어서 게시글을 작성하게 되었습니다.
-
 ## 소개
 
 ![소개 GIF](../assets/images/2026-03-19-two-mcps-for-debugging/01-intro.webp)
