@@ -1,11 +1,11 @@
 ---
 layout: post
-title: "Pi로 나만의 에이전트 하네스 구축하기: 업무의 불편함에서 시작한 7개월의 기록"
+title: "Pi로 나만의 에이전트 하네스 구축하기"
 date: 2026-12-20 15:22:00 +0900
 tags: [AI, Agent, Harness, Pi]
 ---
 
-지난 3월, [DebugMCP와 Chrome DevTools MCP를 묶어 디버깅을 자동화해 본 경험]({{ '/two-mcps-for-debugging/' | relative_url }})을 정리했습니다.
+지난 3월, [DebugMCP와 Chrome DevTools MCP를 묶어 디버깅을 자동화해 본 경험](./2026-03-19-two-mcps-for-debugging.md)을 정리했습니다.
 
 그러나 매일 실무에서 AI를 쓰다 보니 금방 다른 벽에 부딪혔습니다. 디버거만 연결해서는 부족했고, 오류 게시글을 복사해 옮기고, 테스트 서버에 로그인하고, DB를 조회하고, 하루 끝에 업무 로그를 쓰는 일까지 전부 사람이 손으로 이어 주고 있었기 때문입니다.
 
@@ -57,7 +57,7 @@ Pi를 기반으로 고른 이유는 확장 구조가 단순하고 투명했기 �
 
 다음으로 해결한 불편함은 오류 맥락 수집이었습니다. 실무에서 오류 하나를 고치려면 오류 게시글 본문만으로는 부족합니다. 상위 작업(job), 개발 스프린트(dev), 회의록(meeting), 관련 오류/배포 게시글(tp, dp), 답글, 첨부파일, 테스트 계정까지 이어서 봐야 수정 방향이 잡힙니다. 사내 게시판 상세가 팝업 구조라 단순 URL 크롤링이 안 되고 운영 DB에도 직접 붙을 수 없어서, 이미 로그인된 Chrome의 원격 디버깅(CDP) 세션을 재사용하는 `context-graph` 확장을 만들었습니다.
 
-![ContextGraph 업무 자료 수집과 선택적 참조 흐름]({{ '/assets/images/2026-12-20-pi-agent-harness/01-context-graph.png' | relative_url }})
+![ContextGraph 업무 자료 수집과 선택적 참조 흐름](../assets/images/2026-12-20-pi-agent-harness/01-context-graph.png)
 
 검증된 ERP 탭 안에서 `fetch(credentials: include)`로 게시판 API를 호출해 관련 글을 한 번에 수집하고, 프로젝트와 작업 단위의 로컬 Markdown 트리로 저장합니다.
 
@@ -81,7 +81,7 @@ Pi를 기반으로 고른 이유는 확장 구조가 단순하고 투명했기 �
 
 서버 로직을 수정하고 확인할 때마다 VS Code로 창을 옮겨 디버거를 켜고, 디버그 콘솔 오류 로그를 복사해 에이전트에 붙여넣는 반복도 컸습니다. 3월에 썼던 DebugMCP는 중단점과 변수 조회에는 유용했지만, VS Code `launch.json`의 compound 실행이나 서버 디버그 콘솔 스트림을 그대로 읽어오는 데는 한계가 있었습니다.
 
-![Pi와 VS Code 디버거를 연결하는 로컬 HTTP 브리지 구조]({{ '/assets/images/2026-12-20-pi-agent-harness/02-vscode-bridge.png' | relative_url }})
+![Pi와 VS Code 디버거를 연결하는 로컬 HTTP 브리지 구조](../assets/images/2026-12-20-pi-agent-harness/02-vscode-bridge.png)
 
 그래서 VS Code 보조 확장 프로그램을 직접 만들었습니다.
 
@@ -101,7 +101,7 @@ DB 쪽도 비슷했습니다. 에이전트가 DB 데이터를 직접 못 보면 
 
 하루가 끝나면 오늘 어떤 작업을 했는지 ERP 업무 로그에 정리해야 합니다. 이미 Pi 세션에 대화와 ContextGraph의 작업 연결 정보가 남아 있으니, 이것을 모아 일일 업무 로그 초안을 만드는 `time-log` 확장을 만들었습니다.
 
-![날짜별 세션 수집부터 사용자 승인 후 업무 로그 저장 흐름]({{ '/assets/images/2026-12-20-pi-agent-harness/03-time-log.png' | relative_url }})
+![날짜별 세션 수집부터 사용자 승인 후 업무 로그 저장 흐름](../assets/images/2026-12-20-pi-agent-harness/03-time-log.png)
 
 한국 날짜 기준으로 메시지의 실제 기록 시각을 모아 같은 작업/거래의 대화를 요약하고, ERP의 기존 로그를 조회해 미리보기 표를 띄운 뒤 사용자가 Enter로 승인할 때만 저장합니다. 같은 날 기존 로그가 있으면 사람이 직접 입력해 둔 시간과 수동 행은 그대로 보존하고 비고만 병합합니다.
 
