@@ -5,6 +5,19 @@ date: 2026-12-29 21:41:56 +0900
 tags: [AI, Agent, Codex, Orca]
 ---
 
+**목차**
+
+1. [Codex에서 이사를 결심한 이유](#leaving-codex)
+2. [쪽지 알림을 활용한 오류 분석 자동화](#notification-automation)
+3. [Herdr, Hermes, Orca](#tools)
+4. [쪽지를 Orca에 연결하기](#connecting-orca)
+   - [중복 쪽지는 걸러 내고 답글은 기존 대화로](#replies)
+   - [쪽지 유형별로 Manager Bot에 맡긴 일](#manager-bot)
+5. [Orca를 도입하고 달라진 점](#results)
+6. [Codex로도 할 수 있지 않았을까?](#codex-alternative)
+
+<br>
+
 새로 개발한 기능을 QC팀에서 테스트를 시작하면, 오류가 접수됐다는 쪽지가 한 번에 6~7개씩 오곤 했습니다.
 
 쪽지를 하나 열어 게시글을 확인하고, 해당 프로젝트에서 Codex 세션을 열어 원인을 파악해 달라고 요청했습니다. 첫 번째 건을 분석하는 동안 저는 두 번째 쪽지를 열어 같은 일을 반복했습니다.
@@ -15,6 +28,7 @@ tags: [AI, Agent, Codex, Orca]
 
 그래서 **오류 접수 쪽지가 도착하면 에이전트가 바로 분석을 시작하도록** 업무 방식을 바꿔 보기로 했습니다.
 
+<a name="leaving-codex"></a>
 <br>
 
 ## Codex에서 이사를 결심한 이유
@@ -25,6 +39,7 @@ tags: [AI, Agent, Codex, Orca]
 
 마침 업무 방식도 바꿔 보고 싶던 참이었습니다. 지난 글에서 소개한 estack은 제가 ERP를 개발하면서 에이전트에게 자주 요청하던 작업 방식과 검증 절차를 정리한 스킬 모음입니다. estack을 적용한 이후로는 에이전트가 오류의 원인을 찾아내는 정확도가 많이 높아졌다고 느꼈습니다. 이 정도면 제가 게시글을 읽기 전에 먼저 조사를 맡겨 봐도 되겠다고 생각했습니다.
 
+<a name="notification-automation"></a>
 <br>
 
 ## 쪽지 알림을 활용한 오류 분석 자동화
@@ -41,6 +56,7 @@ tags: [AI, Agent, Codex, Orca]
 
 이 때 **Manager Bot이 분석을 맡긴 세션을 제가 직접 열어 보고, 거기서 대화를 이어 갈 수 있어야 했습니다.** 분석 결과를 확인하고 개발 방향을 결정하는 과정은 bot을 통해 처리하기보다는 분석 세션 내부에서 바로 진행하는 것이 더 효율적이라고 판단했기 때문입니다.
 
+<a name="tools"></a>
 <br>
 
 ## Herdr, Hermes, Orca
@@ -55,6 +71,7 @@ Hermes Agent는 여러 모델을 연결할 수 있었고, 특히 [Kanban이라�
 
 [Orca](https://orca.dev/docs/bots)에서는 제 컴퓨터에 설치하고 로그인해 둔 [Antigravity CLI](https://orca.dev/docs/agents/antigravity)를 실행할 수 있었습니다. [Codex와 Claude Code](https://orca.dev/docs/agents/supported)도 같은 데스크톱 앱에서 사용할 수 있었습니다. 무엇보다 봇이 맡긴 작업을 사이드바에서 열어 제가 직접 이어 갈 수 있었습니다.
 
+<a name="connecting-orca"></a>
 <br>
 
 ## 쪽지를 Orca에 연결하기
@@ -77,6 +94,7 @@ Orca에는 [웹훅으로 봇을 실행하는 기능](https://orca.dev/docs/bots/
 
 이 설정을 통해 오류 접수 쪽지가 오면 제가 클릭하지 않아도 해당 프로젝트의 작업공간에서 분석 세션이 자동으로 시작되도록 했습니다.
 
+<a name="replies"></a>
 <br>
 
 ### 중복 쪽지는 걸러 내고 답글은 기존 대화로
@@ -91,6 +109,7 @@ Orca에는 [웹훅으로 봇을 실행하는 기능](https://orca.dev/docs/bots/
 - **같은 글에 새 쪽지가 오면** 앞서 열어 둔 Manager Bot 대화로 전달한다.
 - **서로 다른 오류가 접수되면** 각각의 분석 세션을 열어 병렬로 진행한다.
 
+<a name="manager-bot"></a>
 <br>
 
 ### 쪽지 유형별로 Manager Bot에 맡긴 일
@@ -111,6 +130,7 @@ QC팀에서 발견한 오류를 등록하는 게시판과 스프린트별 개발
 
 질문과 관련된 코드와 이전 작업 기록을 찾아 답변 초안을 작성하도록 했습니다. 일반 공지처럼 별도 조사가 필요 없는 쪽지는 자동 조사 대상에서 제외했습니다.
 
+<a name="results"></a>
 <br>
 
 ## Orca를 도입하고 달라진 점
@@ -119,6 +139,7 @@ Orca를 도입한 뒤 진행했던 QC 테스트에서 일주일 동안 혼자서
 
 예전에는 쪽지를 받을 때마다 이미 분석을 요청한 건인지 확인하고, 에이전트에게 설명할 내용을 정리하는 데 시간이 들었습니다. 이제는 에이전트가 제시한 근거를 검토하고 처리 방향을 논의하는 데 시간을 더 쓸 수 있게 됐습니다.
 
+<a name="codex-alternative"></a>
 <br>
 
 ## Codex로도 할 수 있지 않았을까?
