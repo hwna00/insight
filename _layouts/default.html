@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title | escape }}{% if page.layout == 'post' %} | Insight{% endif %}</title>
+  <link rel="stylesheet" href="{{ '/assets/blog.css' | relative_url }}">
+</head>
+<body>
+  <header><a href="{{ '/' | relative_url }}">Insight</a></header>
+  <main>{{ content }}</main>
+</body>
+</html>

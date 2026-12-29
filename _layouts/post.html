@@ -1,0 +1,15 @@
+---
+layout: default
+---
+<article>
+  <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y.%m.%d" }}</time>
+  <h1>{{ page.title | escape }}</h1>
+  {% assign body = content %}
+  {% for post in site.posts %}
+    {% assign source = './' | append: post.path | remove: "_posts/"  | prepend: 'href="' | append: '"' %}
+    {% assign target = post.url | relative_url | prepend: 'href="' | append: '"' %}
+    {% assign body = body | replace: source, target %}
+  {% endfor %}
+  {{ body }}
+</article>
+<footer><a href="{{ '/' | relative_url }}">전체 글 보기</a></footer>

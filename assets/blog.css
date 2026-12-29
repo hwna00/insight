@@ -1,0 +1,32 @@
+body {
+  max-width: 740px;
+  margin: auto;
+  padding: 0 6vw 5rem;
+  font: 17px/1.85 system-ui, sans-serif;
+  color: #242d38;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+header, footer { padding: 1.4rem 0; font-weight: 750; }
+header { border-bottom: 1px solid #dde4e7; margin-bottom: 3rem; font-size: 1.4rem; }
+footer { margin-top: 4rem; border-top: 1px solid #dde4e7; }
+a { color: #00695f; text-underline-offset: .2em; }
+header a, .posts a { text-decoration: none; }
+a:hover { text-decoration: underline; }
+h1, h2, h3 { letter-spacing: -.035em; line-height: 1.4; }
+h1 { font-size: clamp(1.75rem, 4vw, 2.3rem); margin: .4rem 0 1rem; }
+h2 { margin-top: 3rem; font-size: 1.5rem; }
+h3 { margin-top: 2rem; }
+time { display: block; color: #596978; font: 400 .9rem/2 system-ui; }
+.posts { list-style: none; padding: 0; margin-top: 2.5rem; }
+.posts li { border-top: 1px solid #dde4e7; }
+.posts a { display: block; padding: 1.35rem 0; font-size: 1.2rem; line-height: 1.5; font-weight: 650; color: inherit; }
+.posts a:hover { color: #00695f; }
+article h1 { margin-bottom: 2.5rem; }
+img { max-width: 100%; height: auto; }
+pre, code { background: #f2f5f7; border-radius: .3rem; }
+pre, table { display: block; overflow-x: auto; }
+pre { padding: 1rem; line-height: 1.6; }
+code { font-size: .9em; }
+blockquote { margin: 1rem 0; border-left: 3px solid #00695f; padding-left: 1rem; }
+ol, ul { padding-left: 1.5rem; }

@@ -1,0 +1,13 @@
+---
+layout: default
+---
+<h1>개발 기록</h1>
+<p>{{ site.description }}</p>
+<ul class="posts">
+{% for post in site.posts %}
+  <li><a href="{{ post.url | relative_url }}">
+    <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y.%m.%d" }}</time>
+    {{ post.title | escape }}
+  </a></li>
+{% endfor %}
+</ul>
